@@ -4,11 +4,11 @@ A thread-safe, in-memory rate limiter for Go. Each client gets its own
 sliding window: a request is allowed when fewer than `requests` were
 allowed in the last `duration`.
 
+## Use it
+
 ```bash
 go get github.com/iguigova/ratelimiter
 ```
-
-## Usage
 
 ```go
 rl := ratelimiter.NewRateLimiter() // 100 requests per minute per client by default
@@ -34,7 +34,11 @@ clients with different limits side by side.
   not contend.
 - A new client is created under a double-checked write lock.
 
-The client map is never pruned: a client stays in memory once seen.
+## Edges
+
+- The client map is never pruned: a client stays in memory once seen.
+- The limits live in one process's memory. Two instances of a service each
+  keep their own windows, and a restart forgets them.
 
 ## Stats
 
@@ -56,7 +60,7 @@ go test -race ./...
 go test -run '^$' -bench . -benchmem
 ```
 
-42 tests and 10 benchmarks. Measured with Go 1.27.3 on an Intel i7-11850H:
+Measured with Go 1.27.3 on an Intel i7-11850H:
 
 | Benchmark | ns/op | B/op |
 |---|---:|---:|
@@ -71,6 +75,6 @@ go test -run '^$' -bench . -benchmem
 | StatsKeeperGetClientStats | 15.3 | 0 |
 | StatsKeeperGetGlobalStats | 76.1 | 0 |
 
-## License
+## Licence
 
-MIT
+MIT. See [LICENSE](LICENSE).
