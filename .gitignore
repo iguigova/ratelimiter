@@ -1,0 +1,6 @@
+# Secrets never enter git.
+.secrets/
+.env
+.env.*
+.ssh/
+!.env.example
